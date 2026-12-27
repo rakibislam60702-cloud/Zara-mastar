@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicitly authorized administrator record provisioned via Firebase Console.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Administrator email address." },
+        "role": { "type": "string", "enum": ["MASTER_ADMIN", "ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["role"]
+    },
+    "GlobalLockConfig": {
+      "title": "GlobalLockConfig",
+      "description": "Remote emergency lock/unlock control state enforced by Zara Keyboard.",
+      "type": "object",
+      "properties": {
+        "locked": { "type": "boolean", "description": "Whether normal keyboard functionality is locked globally." },
+        "reason": { "type": "string", "description": "Emergency reason entered by the administrator." },
+        "message": { "type": "string", "description": "Maintenance message displayed to ordinary keyboard users." },
+        "changedByUid": { "type": "string", "description": "UID of administrator who last changed the lock state." },
+        "changedByEmail": { "type": "string", "description": "Email of administrator who last changed the lock state." },
+        "changedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["locked", "reason", "message", "changedByUid", "changedByEmail", "changedAt"]
+    },
+    "AdSettingsConfig": {
+      "title": "AdSettingsConfig",
+      "description": "Remote ad placement toggles. Does not invent Ad Unit IDs.",
+      "type": "object",
+      "properties": {
+        "globalAdsDisabled": { "type": "boolean" },
+        "vipAdFreeEnabled": { "type": "boolean" },
+        "bannerEnabled": { "type": "boolean" },
+        "interstitialEnabled": { "type": "boolean" },
+        "bannerPlacementName": { "type": "string" },
+        "interstitialPlacementName": { "type": "string" },
+        "adMobIntegrated": { "type": "boolean" },
+        "changedByUid": { "type": "string" },
+        "changedByEmail": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "globalAdsDisabled",
+        "vipAdFreeEnabled",
+        "bannerEnabled",
+        "interstitialEnabled",
+        "bannerPlacementName",
+        "interstitialPlacementName",
+        "adMobIntegrated",
+        "changedByUid",
+        "changedByEmail",
+        "updatedAt"
+      ]
+    },
+    "RegisteredDevice": {
+      "title": "RegisteredDevice",
+      "description": "Registered Zara Keyboard device record and licensing telemetry.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Authenticated user UID owning this device record." },
+        "rkId": { "type": "string", "description": "RK-ID / Device identifier." },
+        "deviceName": { "type": "string" },
+        "manufacturer": { "type": "string" },
+        "model": { "type": "string" },
+        "androidVersion": { "type": "string" },
+        "appVersion": { "type": "string" },
+        "firstRegisteredAt": { "type": "string", "format": "date-time", "description": "Immutable first registration server timestamp." },
+        "lastActiveAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "online": { "type": "boolean" },
+        "trialStartAt": { "type": "string", "format": "date-time" },
+        "trialExpiryAt": { "type": "string", "format": "date-time" },
+        "vipActive": { "type": "boolean" },
+        "vipLifetime": { "type": "boolean" },
+        "vipExpiryAt": { "type": "string", "format": "date-time" },
+        "redeemedKeyCode": { "type": "string" },
+        "blocked": { "type": "boolean" },
+        "reinstallDetected": { "type": "boolean" },
+        "clockRollbackDetected": { "type": "boolean" },
+        "tamperStatus": { "type": "string", "enum": ["CLEAN", "SUSPICIOUS", "COMPROMISED"] },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "ownerUid",
+        "rkId",
+        "deviceName",
+        "manufacturer",
+        "model",
+        "androidVersion",
+        "appVersion",
+        "firstRegisteredAt",
+        "lastActiveAt",
+        "online",
+        "vipActive",
+        "vipLifetime",
+        "redeemedKeyCode",
+        "blocked",
+        "reinstallDetected",
+        "clockRollbackDetected",
+        "tamperStatus",
+        "updatedAt"
+      ]
+    },
+    "SpecialKey": {
+      "title": "SpecialKey",
+      "description": "Single-use VIP license key generated one at a time by an authorized administrator.",
+      "type": "object",
+      "properties": {
+        "keyCode": { "type": "string" },
+        "durationType": { "type": "string", "enum": ["DAYS_30", "DAYS_90", "DAYS_365", "LIFETIME"] },
+        "durationDays": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "REDEEMED", "REVOKED", "BLOCKED"] },
+        "createdByUid": { "type": "string" },
+        "createdByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Immutable server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "redeemedByDeviceId": { "type": "string" },
+        "redeemedByUid": { "type": "string" },
+        "redeemedAt": { "type": "string", "format": "date-time" },
+        "revokedReason": { "type": "string" },
+        "revokedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "keyCode",
+        "durationType",
+        "durationDays",
+        "status",
+        "createdByUid",
+        "createdByEmail",
+        "createdAt",
+        "updatedAt",
+        "redeemedByDeviceId",
+        "redeemedByUid",
+        "revokedReason"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable append-only audit log for privileged admin and redemption events.",
+      "type": "object",
+      "properties": {
+        "actionType": {
+          "type": "string",
+          "enum": [
+            "KEY_GENERATED",
+            "KEY_REDEEMED",
+            "KEY_REVOKED",
+            "KEY_BLOCKED",
+            "VIP_GRANTED",
+            "VIP_REVOKED",
+            "DEVICE_BLOCKED",
+            "DEVICE_UNBLOCKED",
+            "GLOBAL_LOCK_ENABLED",
+            "GLOBAL_LOCK_DISABLED",
+            "AD_SETTINGS_CHANGED"
+          ]
+        },
+        "summary": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Immutable server timestamp." }
+      },
+      "required": ["actionType", "summary", "targetId", "details", "actorUid", "actorEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Authorized admin identities provisioned via Firebase Console."
+    },
+    "/system_config/{configId}": {
+      "schema": { "$ref": "GlobalLockConfig" },
+      "description": "Global emergency lock (global_lock) and ad placement settings (ad_settings)."
+    },
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "RegisteredDevice" },
+      "description": "Registered Zara Keyboard devices with telemetry, trial, VIP, and block state."
+    },
+    "/special_keys/{keyCode}": {
+      "schema": { "$ref": "SpecialKey" },
+      "description": "Single-use VIP keys created one at a time by authorized admins."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "ActivityLog" },
+      "description": "Immutable append-only administrator activity history."
+    }
+  }
+}

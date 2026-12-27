@@ -1,0 +1,6 @@
+{
+  "name": "Zara Admin",
+  "description": "Master admin control center for Zara Keyboard emergency lock, device monitoring, single-key VIP generator, ad placement controls, and activity audit logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
